@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-backend-config
+  namespace: {{ .Release.Namespace }}
+data:
+  BACKEND_HOST: "0.0.0.0"
+  BACKEND_PORT: "3000"
+  CORS_ORIGINS: {{ .Values.corsOrigins | quote }}
+  REDIS_PORT: {{ .Values.redisPort | quote }}
+  REDIS_TLS: {{ .Values.redisTls | quote }}

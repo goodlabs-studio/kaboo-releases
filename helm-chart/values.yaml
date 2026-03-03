@@ -1,0 +1,35 @@
+global:
+  image:
+    registry: ""
+    tag: "latest"
+  imagePullSecret: ""
+  llmProvider: "openrouter"
+  keyVaultName: ""
+  keyVaultIdentityClientId: ""
+  tenantId: ""
+
+ingress:
+  host: ""
+  tls:
+    enabled: false
+    clusterIssuer: letsencrypt-prod
+
+backend:
+  replicas: 1
+  corsOrigins: "*"
+  redisPort: "6380"
+  redisTls: "true"
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPU: 70
+
+workflow-service:
+  replicas: 1
+  corsOrigins: "*"
+  redisPort: "6380"
+  redisTls: "true"
+
+frontend:
+  replicas: 1

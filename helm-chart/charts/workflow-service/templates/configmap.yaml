@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-workflow-service-config
+  namespace: {{ .Release.Namespace }}
+data:
+  WORKFLOW_SERVICE_PORT: "8000"
+  BACKEND_HOST: "{{ .Release.Name }}-backend"
+  BACKEND_PORT: "3000"
+  BACKEND_PROTOCOL: "http"
+  CORS_ORIGINS: {{ .Values.corsOrigins | quote }}
+  REDIS_PORT: {{ .Values.redisPort | quote }}
+  REDIS_TLS: {{ .Values.redisTls | quote }}
+  LLM_PROVIDER: {{ .Values.global.llmProvider | quote }}
+  {{- if .Values.workflowModel }}
+  WORKFLOW_MODEL: {{ .Values.workflowModel | quote }}
+  {{- end }}
+  MCP_SERVERS_DIR: "/app/mcp"
+  MCP_PYTHON_PATH: "python"

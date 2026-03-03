@@ -1,0 +1,4 @@
+replicas: 1
+corsOrigins: "*"
+redisPort: "6380"
+redisTls: "true"

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: backend
+description: Kaboo backend service
+version: 0.1.0
